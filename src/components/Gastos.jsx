@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import { formatearMonto, leerMonto, fechaHoy } from '../utils'
 
 const CATEGORIAS = [
@@ -45,11 +45,15 @@ function Gastos({ transacciones, setTransacciones }) {
   const [ambito, setAmbito] = useState('personal')
   const [nota, setNota] = useState('')
   const [error, setError] = useState('')
+  const campoMonto = useRef(null)
 
   function agregar(e) {
     e.preventDefault()
     const valor = leerMonto(monto)
-    if (!valor) return setError('Escribí un monto válido, por ejemplo 12.500,50')
+    if (!valor) {
+      campoMonto.current.focus()
+      return setError('Falta el monto: escribilo en el primer casillero, "¿Cuánto gastaste?"')
+    }
     if (!categoria) return setError('Elegí una categoría')
     setTransacciones([...transacciones, {
       descripcion: nota.trim() || buscarCategoria(categoria).nombre,
@@ -84,14 +88,19 @@ function Gastos({ transacciones, setTransacciones }) {
       <h2 className="text-2xl font-bold text-gray-800 mb-6">Gastos</h2>
 
       <form onSubmit={agregar} className="bg-white rounded-xl shadow p-4 md:p-6 mb-6 flex flex-col gap-3">
-        <input
-          className={`${campo} text-2xl font-bold`}
-          inputMode="decimal"
-          placeholder="Monto"
-          aria-label="Monto"
-          value={monto}
-          onChange={(e) => setMonto(e.target.value)}
-        />
+        <label className="font-semibold text-gray-700">
+          ¿Cuánto gastaste?
+          <input
+            ref={campoMonto}
+            autoFocus
+            className={`${campo} text-2xl font-bold mt-2 border-2 border-blue-600`}
+            inputMode="decimal"
+            placeholder="$ 0"
+            aria-label="Monto"
+            value={monto}
+            onChange={(e) => setMonto(e.target.value)}
+          />
+        </label>
 
         <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
           {CATEGORIAS.map(c => (
