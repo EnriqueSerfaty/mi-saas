@@ -15,6 +15,7 @@ function Clientes({ clientes, setClientes }) {
   }
 
   function eliminar(i) {
+    if (!window.confirm(`¿Borrar el cliente "${clientes[i].nombre}"?`)) return
     setClientes(clientes.filter((_, index) => index !== i))
   }
 

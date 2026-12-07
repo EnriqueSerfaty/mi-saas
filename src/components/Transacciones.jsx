@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { formatearMonto } from '../utils'
+import { formatearMonto, fechaHoy } from '../utils'
 
 function Transacciones({ transacciones, setTransacciones }) {
   const [descripcion, setDescripcion] = useState('')
@@ -8,13 +8,14 @@ function Transacciones({ transacciones, setTransacciones }) {
 
   function agregar() {
     if (!descripcion || !monto) return
-    const nueva = { descripcion, monto: Number(monto), tipo }
+    const nueva = { descripcion, monto: Number(monto), tipo, fecha: fechaHoy() }
     setTransacciones([...transacciones, nueva])
     setDescripcion('')
     setMonto(0)
   }
 
   function eliminar(i) {
+    if (!window.confirm(`¿Borrar "${transacciones[i].descripcion}"?`)) return
     setTransacciones(transacciones.filter((_, index) => index !== i))
   }
 
