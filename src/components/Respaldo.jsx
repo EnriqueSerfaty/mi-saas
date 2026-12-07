@@ -31,7 +31,7 @@ function Respaldo({ transacciones, clientes, setTransacciones, setClientes }) {
     }
     input.value = ''
     if (!esValida(copia)) return window.alert('Ese archivo no es una copia de seguridad válida. No se cambió nada.')
-    if (!window.confirm(`Se van a reemplazar tus datos actuales por ${copia.transacciones.length} transacciones y ${copia.clientes.length} clientes. ¿Seguir?`)) return
+    if (!window.confirm(`Se van a reemplazar tus datos actuales por ${copia.transacciones.length} movimientos y ${copia.clientes.length} clientes. ¿Seguir?`)) return
     setTransacciones(copia.transacciones)
     setClientes(copia.clientes)
   }
